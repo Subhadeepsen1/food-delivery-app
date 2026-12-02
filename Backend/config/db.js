@@ -5,15 +5,14 @@ dotenv.config();
 
 export const connectDB = async () => {
     const mongoURI = process.env.MONGODB_URI;
-    console.log("MongoDB URI:", mongoURI); // Log the URI for debugging
     if (!mongoURI) {
-        throw new Error("MONGODB_URI is not defined in .env file");
+        throw new Error("MONGODB_URI is not defined in environment variables");
     }
     try {
-        await mongoose.connect(mongoURI); // Remove deprecated options
+        await mongoose.connect(mongoURI);
         console.log("DB Connected");
     } catch (error) {
-        console.error("DB Connection Error:", error);
+        console.error("DB Connection Error:", error.message);
         process.exit(1);
     }
 };

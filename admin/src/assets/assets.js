@@ -5,7 +5,7 @@ import profile_image from './profile_image.png'
 import upload_area from './upload_area.png'
 import parcel_icon from './parcel_icon.png'
 
-export const assets ={
+export const assets = {
     logo,
     add_icon,
     order_icon,
@@ -14,5 +14,15 @@ export const assets ={
     parcel_icon
 }
 
-// eslint-disable-next-line no-undef
-export const url = import.meta.env.VITE_API_URL;
+export const resolveApiUrl = () => {
+    const envUrl = import.meta.env.VITE_API_URL;
+    if (envUrl && envUrl.trim()) {
+        return envUrl.trim().replace(/\/+$/, "");
+    }
+    if (typeof window !== "undefined" && window.location.hostname === "localhost") {
+        return "http://localhost:4000";
+    }
+    return "https://food-delivery-app-backend-aqwm.onrender.com";
+};
+
+export const url = resolveApiUrl();

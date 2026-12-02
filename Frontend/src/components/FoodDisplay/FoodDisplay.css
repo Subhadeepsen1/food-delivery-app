@@ -1,14 +1,108 @@
-.food-display{  
-    margin-top: 30px;  
-}  
-.food-display h2{  
-    font-size: max(2vw, 24px);  
-    font-weight: 600;  
-}  
-.food-display-list{  
-    display: grid;  
-    grid-template-columns: repeat(auto-fill,minmax(240px,1fr));  
-    margin-top: 30px;  
-    gap: 30px;  
-    row-gap: 50px;
+.food-display{
+    margin-top: 30px;
+}
+.food-display-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+.food-display h2{
+    font-size: max(2vw, 24px);
+    font-weight: 600;
+}
+.food-filter-meta{
+    color: #6b7280;
+    font-size: 14px;
+    margin-top: 4px;
+}
+.food-display-controls{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.food-sort-select{
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #374151;
+    background: #fff;
+    cursor: pointer;
+    outline-color: var(--primary-color);
+}
+.clear-search-btn{
+    padding: 8px 14px;
+    border: 1px solid var(--primary-color);
+    background: #fff5f3;
+    color: var(--primary-color);
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.food-display-list{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    margin-top: 30px;
+    gap: 30px;
+    row-gap: 40px;
+}
+.food-state-banner{
+    margin-top: 28px;
+    padding: 36px 20px;
+    border-radius: 12px;
+    background: #f9fafb;
+    border: 1px dashed #d1d5db;
+    text-align: center;
+    color: #4b5563;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+.food-state-banner.error{
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+.food-state-banner button{
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: none;
+    background: var(--primary-color);
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+}
+.food-skeleton-card{
+    border-radius: 15px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    padding-bottom: 16px;
+}
+.skeleton-img{
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e4e4e4 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: pulseSlide 1.4s infinite;
+}
+.skeleton-line{
+    height: 14px;
+    margin: 12px 16px 0;
+    border-radius: 6px;
+    background: #ececec;
+}
+.skeleton-line.short{
+    width: 60%;
+}
+.skeleton-line.price{
+    width: 30%;
+    height: 18px;
+}
+@keyframes pulseSlide {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
 }

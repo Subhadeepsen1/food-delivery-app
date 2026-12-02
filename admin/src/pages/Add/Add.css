@@ -1,43 +1,73 @@
 .add {
   width: 70%;
-  margin-left: max(5vw, 25px);
-  margin-top: 50px;
-  color: #6d6d6d;
-  font-size: 16px;
+  margin-left: max(4vw, 20px);
+  margin-top: 36px;
+  margin-bottom: 40px;
+  color: #4b5563;
+  font-size: 15px;
+}
+
+.add h2 {
+  color: #1f2937;
+  margin-bottom: 20px;
+  font-size: 22px;
 }
 
 .add form {
-  gap: 20px;
+  gap: 18px;
 }
 
 .add-img-upload img {
-  width: 120px;
+  width: 130px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px dashed #cbd5e1;
+  cursor: pointer;
 }
+
 .add-product-name,
 .add-product-description {
-  width: max(40%, 280px);
+  width: min(100%, 460px);
 }
 
 .add-product-name input,
 .add-product-description textarea {
-  padding: 10px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline-color: var(--primary-color);
+  font-size: 14px;
 }
 
 .add-category-price {
   display: flex;
-  gap: 30px;
+  flex-wrap: wrap;
+  gap: 24px;
 }
 
 .add-category-price select,
 .add-category-price input {
-  max-width: 120px;
-  padding: 10px;
+  min-width: 140px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline-color: var(--primary-color);
+  font-size: 14px;
 }
+
 .add-btn {
-  max-width: 120px;
+  max-width: 150px;
   border: none;
-  padding: 10px;
-  background-color: black;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--primary-gradient);
   color: white;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.add-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }

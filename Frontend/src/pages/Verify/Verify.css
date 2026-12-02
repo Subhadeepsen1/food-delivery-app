@@ -1,15 +1,23 @@
 .verify{
     min-height: 60vh;
     display: grid;
+    place-items: center;
+}
+.verify-box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    color: #454545;
+    font-size: 16px;
 }
 .verify .spinner{
-    width: 100px;
-    height: 100px;
-    place-self: center;
-    border: 5px solid #bdbdbd;
+    width: 80px;
+    height: 80px;
+    border: 5px solid #e0e0e0;
     border-top-color: var(--primary-color);
     border-radius: 50%;
-    animation: rotate 1s infinite;
+    animation: rotate 1s linear infinite;
 }
 
 @keyframes rotate {

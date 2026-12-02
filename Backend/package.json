@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "main": "server.js",
   "type":"module",
-"scripts": {
-  "start": "node server.js",
-  "server": "nodemon server.js"
-},
+  "scripts": {
+    "start": "node server.js",
+    "server": "nodemon server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0 <25.0.0"
+  },
   "author": "",
   "license": "ISC",
   "description": "",

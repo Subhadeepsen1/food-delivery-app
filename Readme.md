@@ -1,7 +1,6 @@
 # Hunger Fire Extinguisher: Online Food Ordering Application
 
-Hunger Fire Extinguisher is a full-stack web application featuring a modern gradient UI aesthetic, designed for online food ordering, leveraging the MERN stack to provide a seamless and intuitive user experience. The platform includes comprehensive features for both users and administrators, ensuring efficient food ordering and management processes.
-
+Hunger Fire Extinguisher is a full-stack MERN food ordering platform featuring a customer storefront, a dedicated Admin Panel, and a Node/Express + MongoDB backend deployed on Vercel and Render.
 
 ## Live Website Links
 
@@ -9,51 +8,29 @@ Hunger Fire Extinguisher is a full-stack web application featuring a modern grad
 - **Admin Interface**: [https://food-delivery-app-1ijs.vercel.app/](https://food-delivery-app-1ijs.vercel.app/)
 - **Backend API**: [https://food-delivery-app-backend-aqwm.onrender.com](https://food-delivery-app-backend-aqwm.onrender.com)
 
+## Features
 
-## Features of the Project
+### Customer Storefront (`Frontend`)
 
-### User Interface
+- **Browse & Search Menu**: Filter dishes by category (`Salad`, `Rolls`, `Desserts`, `Sandwich`, `Cake`, `Pure Veg`, `Pasta`, `Noodles`), search by dish name or description, and sort by price.
+- **Cart & Promo Codes**: Add/adjust quantities, remove items, sync cart across sessions when signed in, and apply promo codes (`FIRE10`, `WELCOME20`, `FREEDEL`).
+- **Checkout & Payments**: Supports both **Stripe Online Checkout** and **Cash on Delivery (COD)** with server-side price & promo verification.
+- **Order Tracking**: View order history, payment status, delivery address, and a 3-step progress tracker (`Food Processing` → `Out for delivery` → `Delivered`).
+- **User Authentication**: Sign up, sign in, and persistent session management.
 
-- **Browse Food Items**: Users can browse available food items, view details, and add items to their cart.
-- **Sliding Mechanism**: The interface features a sliding mechanism for effortless browsing of food categories.
-- **Shop Section**: Additional items can be accessed by navigating through the shop section.
-- **User Authentication**: Users must log in to access the website, and new users can sign up for an account.
+### Admin Dashboard (`admin`)
 
+- **Admin Authentication**: Role-protected admin login and initial admin setup flow (optionally guarded by `ADMIN_ACCESS_CODE`), plus logout.
+- **Orders Dashboard**: View all incoming orders, KPI summary cards (total orders, active deliveries, delivered count, revenue), status filtering, and live order status updates.
+- **Manage Menu Items**: Upload new dishes, search/filter the catalog, edit existing dish details/images, and delete items with confirmation.
 
-### Admin Interface
+### Backend API (`Backend`)
 
-- **Admin Dashboard Access**: Access to the admin dashboard requires users to log in with existing credentials or sign up for an account.
-- **Manage Food Items**: Within the admin dashboard, users can manage food items by editing their details.
-  - **Edit Food Items**: Each food item includes essential information such as the item name, description, price, and image URL. Admins can edit these details for existing food items.
-  - **Upload New Food Items**: Admins can upload new food items.
-  - **Delete Existing Food Items**: Admins can delete existing food items.
-- **Logout Functionality**: Logout functionality is conveniently available within the dashboard interface.
+- **REST API**: Express + Mongoose endpoints for users (`/api/user`), food catalog (`/api/food`), cart (`/api/cart`), orders (`/api/order`), and health checks (`/api/health`).
+- **Ephemeral-Safe Image Serving**: Serves images from `uploads/` and falls back to MongoDB-stored image data if ephemeral host storage resets on Render.
 
-## Tech Stack
+## Environment Variables
 
-### MongoDB
-
-MongoDB serves as the database management system, storing various data related to food items available on the platform, such as names, descriptions, prices, and image URLs. MongoDB's flexibility allows for storing this data without a fixed schema, accommodating the diverse nature of food item information.
-
-### React
-
-React is utilized for building the frontend of the food ordering website. It enables the creation of interactive user interfaces, allowing users to seamlessly browse through available food items, view item details, and interact with the platform's features. React's component-based architecture facilitates the development of reusable UI components, ensuring consistency and efficiency across the website.
-
-### Node.js
-
-Node.js powers the backend of the project, handling server-side logic and communication with the database. It enables the implementation of features such as user authentication, food item management, and API endpoints for frontend-backend interaction. Node.js's event-driven, non-blocking I/O model ensures the efficient handling of concurrent operations, making the website responsive and scalable.
-
-### Express
-
-Express complements Node.js by providing a minimalist web framework for building server-side applications and APIs. In this project, Express is used to define routes, middleware, and other backend functionalities. It simplifies the process of handling HTTP requests, processing data, and generating responses. Express's lightweight nature and extensive middleware ecosystem streamline backend development, accelerating the creation of a robust backend infrastructure for the food ordering platform.
-
-## Contribute to the Project
-
-1. **Take a look at the existing [Issues](#) or [create a new issue](#)!**
-2. **[Fork the Repo](#)**, create a branch for any issue that you are working on, and commit your work.
-3. **Create a [Pull Request](#) (PR)**, which will be promptly reviewed and given suggestions for improvements by the community.
-4. **Add screenshots or screen captures to your Pull Request** to help us understand the effects of the changes that are included in your commits.
-
----
-
-We welcome all contributions and look forward to working together to improve Hunger Fire Extinguisher!
+See `.env.example` in `Backend/`, `Frontend/`, and `admin/` for required configuration:
+- **Backend (Render)**: `MONGODB_URI`, `JWT_SECRET`, `STRIPE_SECRET_KEY`, `FRONTEND_URL`, and optional `ADMIN_ACCESS_CODE`.
+- **Frontend & Admin (Vercel)**: `VITE_API_URL` (defaults to `https://food-delivery-app-backend-aqwm.onrender.com` in production and `http://localhost:4000` locally).

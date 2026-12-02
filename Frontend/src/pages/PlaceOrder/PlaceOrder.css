@@ -3,33 +3,96 @@
     align-items: start;
     justify-content: space-between;
     gap: 50px;
-    margin-top: 100px;
+    margin-top: 70px;
 }
 .place-order-left{
     width: 100%;
-    max-width: max(10%,500px);
+    max-width: 520px;
 }
 .place-order-left .title{
     font-size: 30px;
     font-weight: 600;
-    margin-bottom: 50px;
+    margin-bottom: 30px;
+    color: #262626;
 }
 .place-order-left input{
     margin-bottom: 15px;
     width: 100%;
-    padding: 10px;
+    padding: 11px 12px;
     border: 1px solid #c5c5c5;
-    border-radius: 4px;
+    border-radius: 6px;
     outline-color: var(--primary-color);
+    font-size: 14px;
 }
 .place-order-left .multi-fields{
     display: flex;
-    gap: 10px;
+    gap: 12px;
 }
 .place-order-right{
     width: 100%;
-    max-width: max(40%,500px);
+    max-width: 480px;
 }
 .place-order .cart-total button{
-    margin-top: 30px;
+    margin-top: 24px;
+    width: 100%;
+}
+.place-order .cart-total button:disabled{
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+.discount-row{
+    color: #16a34a !important;
+    font-weight: 500;
+}
+.payment-method-box{
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.payment-method-box h3{
+    font-size: 16px;
+    font-weight: 600;
+    color: #262626;
+    margin-bottom: 4px;
+}
+.payment-option{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.payment-option.selected{
+    border-color: var(--primary-color);
+    background-color: #fff5f3;
+}
+.payment-option input{
+    accent-color: var(--primary-color);
+}
+.payment-option div{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.payment-option strong{
+    font-size: 14px;
+    color: #262626;
+}
+.payment-option span{
+    font-size: 12px;
+    color: #777;
+}
+@media (max-width: 850px) {
+    .place-order{
+        flex-direction: column;
+        margin-top: 40px;
+    }
+    .place-order-left,
+    .place-order-right{
+        max-width: 100%;
+    }
 }

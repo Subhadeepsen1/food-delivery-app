@@ -1,82 +1,167 @@
 .my-orders{
     margin: 50px 0px;
 }
+.my-orders-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.refresh-orders-btn{
+    padding: 8px 16px;
+    border: 1px solid var(--primary-color);
+    background: #fff5f3;
+    color: var(--primary-color);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+}
+.my-orders-empty{
+    margin: 70px auto;
+    max-width: 460px;
+    text-align: center;
+    padding: 36px 24px;
+    border-radius: 16px;
+    background: #fff8f6;
+    border: 1px solid #ffe0d9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: #4b5563;
+}
+.my-orders-empty button{
+    margin-top: 8px;
+    border: none;
+    background: var(--primary-color);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+}
 .my-orders .container{
     display: flex;
     flex-direction: column;
     gap: 20px;
-    margin-top: 30px;
+    margin-top: 24px;
+}
+.my-orders-card{
+    border: 1px solid #f5b7aa;
+    border-radius: 12px;
+    background: #fff;
+    padding: 16px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 .my-orders-order{
     display: grid;
-    grid-template-columns: 0.5fr 2fr 1fr 1fr 2fr 1fr;
+    grid-template-columns: 50px 2.2fr 0.9fr 1.1fr 1.3fr 1fr;
     align-items: center;
-    gap: 30px;
+    gap: 20px;
     font-size: 14px;
-    padding: 10px 20px;
     color: #454545;
-    border: 1px solid var(--primary-color);
 }
 .my-orders-order img{
-    width: 50px;
+    width: 46px;
 }
-.my-orders-order p span{
+.order-items-col{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.order-items-summary{
+    font-weight: 500;
+    color: #262626;
+}
+.order-meta{
+    font-size: 12px;
+    color: #6b7280;
+}
+.order-amount{
+    font-weight: 600;
+    color: #262626;
+}
+.order-payment-col{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.payment-pill{
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+.payment-pill.paid{
+    background: #dcfce7;
+    color: #166534;
+}
+.payment-pill.pending{
+    background: #fef3c7;
+    color: #92400e;
+}
+.order-status-text span{
     color: var(--primary-color);
 }
-.my-orders-order p b{
+.order-status-text span.cancelled-dot{
+    color: #dc2626;
+}
+.order-status-text b{
     font-weight: 500;
-    color: #454545;
+    color: #262626;
 }
 .my-orders-order button{
-    border: 1px solid #454545;
-    padding: 12px 0px;
-    border-radius: 4px;
-    background-color: #ffe1e1;
+    border: 1px solid #f2b5a8;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background-color: #fff2ef;
     cursor: pointer;
-    color: #454545
+    color: #262626;
+    font-weight: 500;
 }
-/*
-
-:root .my-orders-order button{
-    border: 1px solid var(--primary-color);
-    background-color: black;
-    color: white;
+.my-orders-order button:hover{
+    background-color: #ffe3dc;
 }
-
-.lightcolors .my-orders-order button{
-    border: 1px solid #454545;
-    background-color: #ffe1e1;
-    color: #454545
+.order-progress-bar{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #f3f4f6;
 }
-
-
-:root .my-orders-order p b,
-:root .my-orders-order{
-    color: white;
+.progress-step{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #9ca3af;
 }
-
-.lightcolors .my-orders-order p b,
-.lightcolors .my-orders-order{
-    color: #454545;
+.progress-step .progress-dot{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    flex-shrink: 0;
 }
-
-
-:root .myordersp {
-    color: white; 
+.progress-step.completed{
+    color: #166534;
+    font-weight: 500;
 }
-
-.lightcolors .myordersp {
-    color: black;
+.progress-step.completed .progress-dot{
+    background: #22c55e;
 }
-*/
 
 @media (max-width:900px) {
     .my-orders-order{
-        grid-template-columns: 1fr 2fr 1fr;
-        row-gap: 5px;
-        font-size: 12px;
+        grid-template-columns: 42px 2fr 1fr;
+        row-gap: 10px;
+        font-size: 13px;
     }
     .my-orders-order button{
-        font-size: 10px;
+        font-size: 12px;
+        padding: 8px;
     }
 }
