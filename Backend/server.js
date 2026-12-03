@@ -3,6 +3,7 @@ import cors from "cors";
 import fs from "fs";
 import "dotenv/config";
 import { connectDB } from "./config/db.js";
+import { seedDefaultMenuIfEmpty } from "./config/seedMenu.js";
 import foodRouter from "./routes/foodRoute.js";
 import userRouter from "./routes/userRoute.js";
 import cartRouter from "./routes/cartRoute.js";
@@ -23,7 +24,7 @@ app.use(
     })
 );
 
-connectDB();
+connectDB().then(() => seedDefaultMenuIfEmpty());
 
 app.use("/api/food", foodRouter);
 app.use("/images", express.static("uploads"));
